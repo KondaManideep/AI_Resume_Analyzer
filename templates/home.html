@@ -1,0 +1,53 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🤖 AI Resume Analyzer</h1>
+
+<p>
+Analyze your Resume using Artificial Intelligence
+and compare it with any Job Description.
+</p>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    <input type="file" name="resume" accept=".pdf">
+
+    <br><br>
+
+    <button type="submit">Analyze Resume</button>
+
+</form>
+{% if message %}
+<p style = "color:green;">
+    {{ message }}
+</p>
+{% endif %}
+
+{% if resume_text %}
+<hr>
+<h2>Extracted Resume Text</h2>
+<pre>
+    {{ resume_text }}
+</pre>
+{% endif %}
+</div>
+
+</body>
+
+</html>
